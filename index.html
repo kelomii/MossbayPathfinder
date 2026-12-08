@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f4eb">
+  <title>苔湾寻路 · Mossbay Pathfinder</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="shell header-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♧</span><span>苔湾寻路 <small>MOSSBAY PATHFINDER</small></span></div>
+      <a href="#comparison">算法对照 <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <p class="kicker">数据结构与算法 · 交互实验</p>
+      <h1 id="title">带小鸭穿过苔湾<span>。</span></h1>
+      <p>绘制地形，比较三种搜索。最少步数的路线，代价也最低吗？</p>
+    </section>
+    <section class="workspace" aria-label="寻路工作台">
+      <article class="card stage">
+        <header class="stage-header">
+          <div><span class="status-dot" aria-hidden="true"></span><label class="sr-only" for="scenario">示例地图</label><select id="scenario"></select></div>
+          <div class="view-buttons">
+            <button id="rotate" type="button" title="旋转视角">↻ <span>旋转</span></button>
+            <button id="overhead" type="button" aria-pressed="false">⊞ <span>俯视</span></button>
+          </div>
+        </header>
+        <div class="canvas-wrap">
+          <canvas id="scene" tabindex="0" aria-label="可编辑地图。使用方向键移动光标，回车应用画笔，Home 回到起点。"></canvas>
+          <div class="scene-hints"><span id="coordinate">14 × 10</span><span>单击绘制 · 滚轮缩放</span></div>
+        </div>
+        <div class="stage-legend" aria-label="路径与搜索图例">
+          <span><i class="dot start"></i>起点</span><span><i class="dot goal"></i>终点</span>
+          <span><i class="dot frontier"></i>待扩展</span><span><i class="dot visited"></i>已扩展</span>
+          <span><i class="dot route"></i>路线</span>
+        </div>
+      </article>
+      <aside class="card control" aria-label="算法与地图设置">
+        <section>
+          <label class="eyebrow" for="algorithm">搜索算法</label>
+          <select id="algorithm"></select>
+          <p class="explanation" id="explanation"></p>
+        </section>
+        <section class="brush-section">
+          <div class="section-heading"><h2 class="eyebrow">地图画笔</h2><button type="button" id="reset" class="text-button">恢复示例</button></div>
+          <div class="brushes" id="brushes" role="group" aria-label="选择地图画笔"></div>
+        </section>
+        <section class="play-section">
+          <button id="run" class="primary" type="button"><span aria-hidden="true">▶</span> 开始搜索</button>
+          <div class="step-buttons">
+            <button id="back" type="button">← 上一步</button>
+            <button id="step" type="button">下一步 →</button>
+          </div>
+          <label class="speed" for="speed">播放速度 <input id="speed" type="range" min="1" max="5" value="3"></label>
+          <button id="swim" class="swim" type="button" disabled>播放小鸭路线</button>
+          <p id="status" class="status" role="status" aria-live="polite">选好算法后开始搜索。</p>
+        </section>
+      </aside>
+    </section>
+    <section class="card comparison" id="comparison" aria-labelledby="comparison-title">
+      <div class="comparison-title">
+        <h2 id="comparison-title">同一张地图，三种解法</h2>
+        <p>步数按移动次数计，代价累加进入的地形。扩展数包含终点。</p>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th scope="col">算法</th><th scope="col">路径步数</th><th scope="col">总代价</th><th scope="col">扩展节点</th></tr></thead><tbody id="results"></tbody></table>
+      </div>
+    </section>
+    <footer><span>苔湾寻路</span><span>四邻接网格 · 每次移动只跨一格</span></footer>
+  </main>
+</body>
+</html>
