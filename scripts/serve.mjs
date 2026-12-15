@@ -3,6 +3,10 @@ import { readFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const port = Number(process.argv[2] ?? 4173);
+if (!Number.isInteger(port) || port < 0 || port > 65535) {
+  console.error(`端口无效：${process.argv[2]}，请使用 0–65535 的整数，例如 node scripts/serve.mjs 4180`);
+  process.exit(1);
+}
 const types = {
   html: 'text/html; charset=utf-8',
   css: 'text/css; charset=utf-8',

@@ -236,7 +236,8 @@ algorithmSelect.addEventListener('change', () => {
 run.addEventListener('click', () => {
   if (playing) {
     playing = false;
-    advance(0);
+    advance(0, frame > 0);
+    if (frame === 0) status.textContent = '已暂停，尚未扩展任何格子。';
     return;
   }
   if (completed()) resetSearch();
